@@ -52,6 +52,12 @@ class VerifierTest extends TestCase
                 'the quick brown fox jumps over the lazy dog',
                 'stake_test1uzzce7pze9t0jvlvfgj2f4d9m395whqy6k0q9cgkscpgumqjkh3v6',
             ],
+            [
+                '84582aa201276761646472657373581de1d8dd88150717982e6bde8d563312a710494cdbdf6ce50092547855b8a166686173686564f458224d61696e6e65742061646472657373207468617420636f6e7461696e7320746573745840854d6769cf401f238145492b3216728608d94effae0a652562ffb93579eab42bb444114e9312fd9eacfe8e665b00080ea5f95f4c80c95dfdece40420ae63350f',
+                'a40101032720062158208b6bf8762f0dfe573f2d96c5e6db8ecbdcfd6a751f4e235b3c6cc0029c37a0f8',
+                'Mainnet address that contains test',
+                'stake1u8vdmzq4qutestntm6x4vvcj5ugyjnxmmakw2qyj23u9twq85ersj',
+            ],
         ];
         // phpcs:enable
     }
@@ -66,6 +72,7 @@ class VerifierTest extends TestCase
             'stake1ux49kakpy9470fdp02k07dxxynym9yw85j5hrqhszen9jyc2swy42',
             'stake_test1upjkgp6r2ee8e560nsfdpvgnu73k902yfezzk23ttzc0efc6lajge',
             'stake_test1uzzce7pze9t0jvlvfgj2f4d9m395whqy6k0q9cgkscpgumqjkh3v6',
+            'stake1u8vdmzq4qutestntm6x4vvcj5ugyjnxmmakw2qyj23u9twq85ersj',
         ];
 
         return array_map(
