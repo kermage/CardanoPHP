@@ -2,3 +2,9 @@ parameters:
   level: 8
   excludePaths:
     - vendor
+  ignoreErrors:
+    # PHPUnit 9 (resolved for PHP 7.4) lacks the DataProvider attribute class.
+    -
+      identifier: attribute.notFound
+      path: tests/*
+      reportUnmatched: false

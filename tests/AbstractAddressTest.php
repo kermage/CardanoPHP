@@ -8,12 +8,13 @@ namespace Tests;
 
 use CardanoPHP\Addresses\AbstractAddress;
 use CardanoPHP\Network\Mainnet;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class AbstractAddressTest extends TestCase
 {
     /** @return array<int, array<int, string>> */
-    public function forTestInvalidHash(): array
+    public static function forTestInvalidHash(): array
     {
         return [
             [
@@ -30,6 +31,7 @@ class AbstractAddressTest extends TestCase
     /**
      * @dataProvider forTestInvalidHash
      */
+    #[DataProvider('forTestInvalidHash')]
     public function testInvalidHash(string $hash, string $message): void
     {
         $this->expectExceptionMessage($message);

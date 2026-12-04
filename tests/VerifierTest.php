@@ -7,12 +7,13 @@
 namespace Tests;
 
 use CardanoPHP\Verifier;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class VerifierTest extends TestCase
 {
     /** @return array<int, array<int, string>> */
-    public function forTestVerify(): array
+    public static function forTestVerify(): array
     {
         // phpcs:disable Generic.Files.LineLength.TooLong
         return [
@@ -63,7 +64,7 @@ class VerifierTest extends TestCase
     }
 
     /** @return array<int, array<int, string>> */
-    public function forTestAuthenticate(): array
+    public static function forTestAuthenticate(): array
     {
         $expected = [
             'stake1uyvfslqkzgrf6syq5r4jg7pqewv8l65phh024lw5r7vk9qgznhyty',
@@ -77,7 +78,7 @@ class VerifierTest extends TestCase
 
         return array_map(
             static fn (array $row, string $address): array => array_merge($row, [$address]),
-            $this->forTestVerify(),
+            self::forTestVerify(),
             $expected
         );
     }
@@ -85,6 +86,7 @@ class VerifierTest extends TestCase
     /**
      * @dataProvider forTestVerify
      */
+    #[DataProvider('forTestVerify')]
     public function testVerify(string $signature, string $key, string $message, string $address): void
     {
         $this->assertTrue(Verifier::verify($signature, $key, $message, $address));
@@ -94,6 +96,7 @@ class VerifierTest extends TestCase
      * @dataProvider forTestAuthenticate
      * phpcs:disable Generic.Files.LineLength.TooLong
     */
+    #[DataProvider('forTestAuthenticate')]
     public function testAuthenticate(string $signature, string $key, string $message, string $address, string $expected): void
     {
         $this->assertSame($expected, Verifier::authenticate($signature, $key, $message, $address));
