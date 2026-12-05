@@ -126,7 +126,8 @@ class Verifier
             return null;
         }
 
-        $network    = false === strpos($providedAddress, 'test') ? new Mainnet() : new Testnet();
+        $isTestnet  = 0 === strpos($providedAddress, 'addr_test1') || 0 === strpos($providedAddress, 'stake_test1');
+        $network    = $isTestnet ? new Testnet() : new Mainnet();
         $credential = new Credential(
             new Address(),
             substr($hexAddress, 2, 56)
